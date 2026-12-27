@@ -29,6 +29,8 @@ a {
   box-shadow: var(--shadow-s);
   margin: 0.5rem;
   border: none;
+  text-align: center;
+  align-content: center;
 }
 .button:hover, button:hover {
   filter: brightness(85%);
@@ -157,6 +159,8 @@ footer {
   box-shadow: var(--shadow-s);
   margin: 0.5rem;
   border: none;
+  text-align: center;
+  align-content: center;
 }
 .button-important:hover {
   filter: brightness(85%);
@@ -190,6 +194,8 @@ footer {
   box-shadow: var(--shadow-s);
   margin: 0.5rem;
   border: none;
+  text-align: center;
+  align-content: center;
 }
 .collapsible:hover {
   filter: brightness(85%);
@@ -320,19 +326,19 @@ footer {
   --colour-text: #121211;
   --colour-text-invert: #fff;
   --colour-background: #f6f4ef;
-  --colour-background-lighter: white;
-  --colour-background-darker: rgb(236.82, 232.78, 222.68);
+  --colour-background-lighter: hsl(42.8571428571, 28%, 100.0980392157%);
+  --colour-background-darker: rgb(92.8705882353%, 91.2862745098%, 87.3254901961%);
   --colour-primary: #5e4921;
-  --colour-primary-lighter: rgb(112.874015748, 87.657480315, 39.625984252);
+  --colour-primary-lighter: rgb(44.2643199012%, 34.3754824765%, 15.5396016674%);
   --colour-secondary: #a2abb9;
-  --colour-secondary-lighter: rgb(176.5490797546, 184.1411042945, 195.9509202454);
+  --colour-secondary-lighter: rgb(69.2349332371%, 72.2121977625%, 76.8434981355%);
   --colour-accent: #eca409;
   --colour-shadow-highlight: rgba(255, 255, 255, 0.1882352941);
   --colour-shadow-dark: rgba(0, 0, 0, 0.1882352941);
   --colour-shadow-soft: rgba(0, 0, 0, 0.0823529412);
   --shadow-highlight-s: rgba(255, 255, 255, 0.1882352941);
-  --shadow-highlight-m: rgba(255, 255, 255, 0.1882352941);
-  --shadow-highlight-l: rgba(255, 255, 255, 0.1882352941);
+  --shadow-highlight-m: hsla(0, 0%, 106%, 0.1882352941);
+  --shadow-highlight-l: hsla(0, 0%, 112%, 0.1882352941);
   --shadow-s: inset 0 3px 6px var(--shadow-highlight-s),
   0 1px 2px var(--colour-shadow-dark),
   0 2px 4px var(--colour-shadow-soft);
@@ -349,19 +355,19 @@ footer {
   --colour-text: #eeeeed;
   --colour-text-invert: #000;
   --colour-background: #100e09;
-  --colour-background-lighter: rgb(32.32, 28.28, 18.18);
-  --colour-background-darker: black;
+  --colour-background-lighter: rgb(12.6745098039%, 11.0901960784%, 7.1294117647%);
+  --colour-background-darker: hsl(42.8571428571, 28%, -0.0980392157%);
   --colour-primary: #dec9a1;
-  --colour-primary-lighter: rgb(228.625984252, 211.842519685, 179.874015748);
+  --colour-primary-lighter: rgb(89.6572487263%, 83.0754979157%, 70.5388297051%);
   --colour-secondary: #464f5c;
-  --colour-secondary-lighter: rgb(81.0185185185, 91.4351851852, 106.4814814815);
+  --colour-secondary-lighter: rgb(31.7719680465%, 35.8569353667%, 41.7574437182%);
   --colour-accent: #f6ae13;
   --colour-shadow-highlight: rgba(255, 255, 255, 0.25);
   --colour-shadow-dark: rgba(0, 0, 0, 0.25);
   --colour-shadow-soft: rgba(0, 0, 0, 0.13);
   --shadow-highlight-s: rgba(255, 255, 255, 0.25);
-  --shadow-highlight-m: rgba(255, 255, 255, 0.25);
-  --shadow-highlight-l: rgba(255, 255, 255, 0.25);
+  --shadow-highlight-m: hsla(0, 0%, 106%, 0.25);
+  --shadow-highlight-l: hsla(0, 0%, 112%, 0.25);
   --shadow-s: inset 0 3px 6px var(--shadow-highlight-s),
   0 1px 2px var(--colour-shadow-dark),
   0 2px 4px var(--colour-shadow-soft);
@@ -392,7 +398,7 @@ footer {
   box-shadow: var(--shadow-l);
 }
 #about-section #about-info h2 {
-  margin-top: 0.5rem;
+  margin-top: 1.5rem / 3;
 }
 #about-section #about-info p {
   margin-top: 1.5rem;
@@ -408,7 +414,7 @@ footer {
 }
 #about-section #about-promotion img {
   width: 100%;
-  aspect-ratio: 16/9;
+  aspect-ratio: 16 / 9;
   object-fit: cover;
   border-radius: 0.75rem;
 }
