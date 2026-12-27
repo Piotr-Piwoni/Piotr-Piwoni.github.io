@@ -263,18 +263,21 @@ footer {
 .project-card img {
   border-radius: 0.75rem;
   width: 100%;
+  height: auto;
+  max-height: 15rem;
+  object-fit: contain;
 }
 .project-card h3 {
   margin: 0.5rem 0.2rem 0.2rem;
 }
 .project-card .project-card-short {
   line-height: 1.3rem;
-  max-height: 4.55rem;
   overflow: hidden;
   position: relative;
   margin-top: 1rem;
   margin-bottom: 0.75rem;
   font-size: 0.9rem;
+  flex: 1;
 }
 .project-card .project-card-short.has-fade::after {
   content: "";
