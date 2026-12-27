@@ -1,0 +1,23 @@
+﻿{
+  "name": "RPS Online",
+  "short": "A rock paper scissors game made to be local coop.",
+  "tags": [
+    "Solo",
+    "School",
+    "Custom Engine",
+    "3D",
+    "Game",
+    "C++",
+    "PC"
+  ],
+  "outLinks": [
+    {
+      "name": "Github",
+      "url": "https://github.com/Piotr-Piwoni"
+    }
+  ],
+  "cover": "images/cover.png",
+  "additionalAssets": [],
+  "downloadFiles": [],
+  "page": "index.html"
+}
