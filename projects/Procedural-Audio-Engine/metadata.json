@@ -1,20 +1,23 @@
 ﻿{
   "name": "Procedural Audio Engine",
-  "short": "A project showing my shader work using DirectX 11.",
+  "short": "A C++ procedural audio engine featuring real-time waveform synthesis, modulation, audio effects and a custom WASAPI backend.",
   "tags": [
     "Solo",
     "School",
     "Custom Engine",
-    "3D",
     "Software",
     "C++",
     "PC",
-    "Shader"
+    "Audio"
   ],
   "outLinks": [
     {
       "name": "Github",
-      "url": "https://github.com/Piotr-Piwoni/DX11-Shader-Scene"
+      "url": "https://github.com/Piotr-Piwoni/Procedural-Audio-Engine.git"
+    },
+    {
+      "name": "YouTube - Demo",
+      "url": "https://www.youtube.com/watch?v=S8KHcnoKfls"
     }
   ],
   "cover": "images/cover.png",
