@@ -1,6 +1,6 @@
 ﻿{
   "name": "DX11 Shader Scene",
-  "short": "A project showing my shader work using DirectX 11.",
+  "short": "A project showing my shader work  built using DirectX and highlights the learning of shader programming alongside real-time rendering techniques.",
   "tags": [
     "Solo",
     "School",
