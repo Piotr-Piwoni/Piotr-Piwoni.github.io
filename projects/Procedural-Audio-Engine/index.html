@@ -195,15 +195,15 @@
                         underlying Windows APIs.
                     </p>
                     <div class="blog-material">
-						<span class="figure">
-							<img alt="Project class diagram."
-                                 src="assets/images/project_class_diagram.png">
-							<span class="figure-caption"><em>Project class diagram.</em></span>
-						</span>
                         <div class="code">
                             <div class="placeCodeblock"
                                  data-path="assets/files/scripts/Audio Backend"></div>
                         </div>
+                        <span class="figure">
+							<img alt="Audio backend class diagram."
+                                 src="assets/images/backend_class_diagram.png">
+							<span class="figure-caption"><em>Audio backend class diagram.</em></span>
+						</span>
                     </div>
 
                     <h3>Building the Procedural Sound System</h3>
@@ -229,10 +229,11 @@
                         architecture.
                     </p>
                     <div class="blog-material">
-                        <div class="code">
-                            <div class="placeCodeblock"
-                                 data-path="assets/files/scripts/Generator Base Class"></div>
-                        </div>
+                        <span class="figure">
+							<img alt="Generator class diagram."
+                                 src="assets/images/generator_class_diagram.png">
+							<span class="figure-caption"><em>Generator class diagram.</em></span>
+						</span>
                         <div class="code">
                             <div class="placeCodeblock"
                                  data-path="assets/files/scripts/Square Generator"></div>
@@ -267,10 +268,11 @@
                             <div class="placeCodeblock"
                                  data-path="assets/files/scripts/Sound Class"></div>
                         </div>
-                        <div class="code">
-                            <div class="placeCodeblock"
-                                 data-path="assets/files/scripts/Sound Generation Example"></div>
-                        </div>
+                        <span class="figure">
+							<img alt="Sound class diagram."
+                                 src="assets/images/sound_class_diagram.png">
+							<span class="figure-caption"><em>Sound class diagram.</em></span>
+						</span>
                     </div>
 
                     <h3>Developing the Modulation System</h3>
@@ -303,6 +305,189 @@
                         <br><br>Ultimately, this significantly expanded the
                         engine's capabilities and laid the foundation for
                         introducing more advanced audio effects to the pipeline.
+                    </p>
+                    <div class="code">
+                        <div class="placeCodeblock"
+                             data-path="assets/files/scripts/Modulator Class"></div>
+                    </div>
+
+                    <h3>Implementing the Effects System</h3>
+                    <p>
+                        After developing modulation, I focused on implementing
+                        an effects system to expand the engine's audio
+                        processing capabilities further. The system was designed
+                        to be chainable, allowing effects to be attached to
+                        individual Sound objects and processed in sequence.
+
+                        <br><br>One of the initial effects implemented was
+                        fade-in and fade-out. These effects provide amplitude
+                        shaping, allowing sounds to transition smoothly rather
+                        than starting or ending abruptly.
+
+                        <br><br>This is particularly important in audio
+                        programming, as sudden amplitude changes can introduce
+                        unwanted audible artefacts, such as clicks. The effects
+                        system was designed to remain extensible, allowing
+                        additional processing stages to be added without
+                        fundamentally changing the Sound class.
+                    </p>
+                    <div class="code">
+                        <div class="placeCodeblock"
+                             data-path="assets/files/scripts/Fade Effect"></div>
+                    </div>
+
+                    <h3>Audio Processing Pipeline as a Whole</h3>
+                    <p>
+                        As the individual systems became more established, the
+                        next step was to integrate them into a unified
+                        audio-processing pipeline. The engine follows a
+                        structured sequence, with each stage responsible for a
+                        specific part of audio generation and processing.
+                        <br><br>
+                        The process begins with waveform generation, where the
+                        selected generator produces individual samples.
+                        Modulation is then applied to influence the parameters
+                        used during generation, followed by the main effects
+                        processing stage.
+                        <br><br>
+                        Once processing is complete, the resulting samples are
+                        written into the output buffer. The engine then combines
+                        the contributions from individual Sound objects into a
+                        single audio stream before submitting the buffer to the
+                        audio device.
+                        <br><br>
+                        Buffer management also needed to account for the sample
+                        rate, frame count and number of output channels to
+                        ensure samples were written correctly.
+                        <br><br>
+                        Separating these responsibilities into distinct stages
+                        helped maintain a modular architecture, making
+                        individual components easier to develop, test and
+                        extend.
+
+
+                    </p>
+                    <div class="blog-material">
+						<span class="figure">
+							<img alt="Procedural audio engine app interface."
+                                 src="assets/images/a2.png">
+							<span class="figure-caption"><em>Engine demo interface.</em></span>
+						</span>
+                    </div>
+
+                    <h3>Developing the User Interface</h3>
+                    <p>
+                        To demonstrate the audio engine’s capabilities, I
+                        developed a visual interface using Dear ImGui. Rather
+                        than serving as a full production workflow, the
+                        interface was designed as an interactive showcase for
+                        the project, making the engine’s features easy to
+                        explore.
+                        <br><br>
+                        It brings together controls for creating and managing
+                        sounds, switching waveform generators, adjusting audio
+                        parameters, and configuring effects and modulators. You
+                        can change parameters during playback, so you can hear
+                        the results immediately, making it easier to show how
+                        the engine’s systems work together and to experiment
+                        with different synthesis configurations.
+                        <br><br>
+                        Although the interface was created primarily for
+                        demonstration, it also proved valuable during
+                        development. Being able to adjust settings and hear
+                        changes immediately made it easier to test the engine’s
+                        features, explore different configurations, and identify
+                        how its components behaved together.
+                    </p>
+                    <div class="blog-material">
+						<span class="figure">
+							<img alt="Full engine interface"
+                                 src="assets/images/a1.png">
+							<span class="figure-caption"><em>Full engine interface.</em></span>
+						</span>
+                    </div>
+
+                    <h3>Challenges and Lessons</h3>
+                    <p>
+                        Throughout development, several challenges required
+                        revisiting existing implementations and rethinking parts
+                        of the architecture. These moments were not simply
+                        obstacles to work around; they revealed where early
+                        assumptions no longer fit the growing engine. Revisiting
+                        those decisions helped make the system more coherent as
+                        new capabilities were added.
+                        <br><br>
+                        The WASAPI backend was one of the earliest challenges.
+                        The hardest part was learning how the API worked and
+                        finding clear documentation to explain its concepts and
+                        expected usage. WASAPI relies on COM-based systems and
+                        low-level Windows audio interfaces, so understanding how
+                        its pieces fit together took time. The available
+                        documentation was not always easy to follow, which meant
+                        comparing references and working through the API
+                        incrementally before device initialisation, resource
+                        management and buffer handling made sense.
+                        <br><br>
+                        The modulation system presented a different type of
+                        challenge. Unlike the audio backend, which primarily
+                        involved understanding an external API, modulation
+                        required reconsidering how the engine itself represented
+                        and processed sound parameters. This resulted in changes
+                        to the Sound class and the introduction of an additional
+                        processing stage. Revisiting the representation of sound
+                        parameters helped create a clearer path for applying
+                        modulation, though it also meant checking how the
+                        revised flow fit with the rest of the engine.
+                        <br><br>
+                        Another important consideration was maintaining
+                        consistency across the audio processing pipeline. As
+                        more features were introduced, the engine needed to
+                        ensure that generators, modulators, effects and buffer
+                        management worked together correctly.
+                        <br><br>
+                        These challenges reinforced the importance of separating
+                        responsibilities, maintaining clear interfaces between
+                        components and designing systems with future
+                        extensibility in mind. They also showed that
+                        architecture isn't set at the beginning of a project: it
+                        needs to be revisited as the engine’s needs become
+                        clearer, with planning for potential future scenarios
+                        and use cases.
+                    </p>
+
+                    <h3>Final Thoughts</h3>
+                    <p>
+                        The result is a modular procedural audio engine
+                        developed in C++ that generates audio entirely at
+                        runtime without relying on external sound files.
+                        <br><br>
+                        The engine combines a custom WASAPI backend, multiple
+                        waveform generators, a modulation system, chainable
+                        audio effects, and an interactive Dear ImGui interface.
+                        <br><br>
+                        Beyond the final functionality, the project provided
+                        practical experience in low-level Windows audio
+                        programming, procedural synthesis, real-time audio
+                        processing, modular software architecture, and tool
+                        design.
+                        <br><br>
+                        It also demonstrated the importance of designing systems
+                        that can evolve as new requirements emerge, especially
+                        when adding complex functionality to an existing
+                        architecture.
+                        <br><br>
+                        There is still considerable room for expansion,
+                        including more advanced synthesis techniques, additional
+                        modulation capabilities and further audio effects.
+                        However, the project establishes a foundation for
+                        building a more comprehensive procedural audio system.
+                        <br><br>
+                        This project was a great learning experience for me. It
+                        helped me develop my audio programming skills and expand
+                        my understanding of how to plan and build more complex
+                        projects. Working through the challenges of creating a
+                        modular audio engine gave me valuable experience I can
+                        apply to my other projects.
                     </p>
 
                 </div>
