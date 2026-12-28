@@ -24,7 +24,8 @@
   "additionalAssets": [
     "images/a1.png",
     "images/a2.png",
-    "images/a3.png"
+    "images/a3.png",
+    "images/project_class_diagram.png"
   ],
   "downloadFiles": [
     "files/Musical_Trunk.zip"
