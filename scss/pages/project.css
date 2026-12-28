@@ -260,7 +260,15 @@ footer {
 .project-card:hover {
   box-shadow: var(--shadow-l);
 }
-.project-card img {
+.project-card .image-container {
+  background: var(--colour-background);
+  border-radius: 0.75rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+.project-card .image-container img {
   border-radius: 0.75rem;
   width: 100%;
   height: auto;
@@ -270,6 +278,7 @@ footer {
 .project-card h3 {
   margin: 0.5rem 0.2rem 0.2rem;
   text-align: center;
+  -webkit-text-stroke: 0.25px var(--colour-accent);
 }
 .project-card .project-card-short {
   line-height: 1.3rem;

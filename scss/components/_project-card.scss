@@ -16,17 +16,27 @@
 		box-shadow: var(--shadow-l);
 	}
 	
-	img {
+	.image-container {
+		background: var(--colour-background);
 		border-radius: $border-radius;
-		width: 100%;
-		height: auto;
-		max-height: 15rem;
-		object-fit: contain;
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		overflow: hidden;
+		
+		img {
+			border-radius: $border-radius;
+			width: 100%;
+			height: auto;
+			max-height: 15rem;
+			object-fit: contain;
+		}
 	}
 	
 	h3 {
 		margin: .5rem 0.2rem 0.2rem;
 		text-align: center;
+		-webkit-text-stroke: 0.25px var(--colour-accent);
 	}
 	
 	.project-card-short {
