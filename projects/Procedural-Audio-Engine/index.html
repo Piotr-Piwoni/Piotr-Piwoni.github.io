@@ -108,85 +108,203 @@
                 <div id="information">
                     <h2 class="section-title">Description</h2>
                     <p id="description">
-                        A modular procedural audio engine developed in C++ that
-                        generates and processes audio entirely at runtime,
-                        without relying on pre-recorded sound files.
+                        Musical Trunk is a modular procedural audio engine
+                        developed in C++ that generates and processes audio
+                        entirely at runtime, without relying on pre-recorded
+                        sound files.
 
                         <br><br>The engine features four waveform generators:
                         sine, sawtooth, square and white noise, alongside a
-                        flexible modulation system that allows sound parameters
-                        such as frequency, pitch and amplitude to be dynamically
+                        modulation system that allows sound parameters such as
+                        frequency, pitch and amplitude to be dynamically
                         altered during playback. It also includes a chainable
                         effects system that supports fade-in and fade-out
-                        effects, and real-time parameter smoothing.
+                        effects.
 
                         <br><br>At its core is a custom Windows Audio Session
                         API (WASAPI) backend that handles audio device
                         initialisation, buffer management and playback control.
-                        The engine uses a modular processing pipeline to combine
-                        multiple independent sound sources into a single audio
-                        output.
+                        The engine pipeline combines multiple independent sound
+                        sources into a single audio output.
 
                         <br><br>An interactive interface built with Dear ImGui
-                        provides
-                        controls for configuring generators, adjusting sound
-                        parameters and managing effects and modulators in real
-                        time.
+                        provides controls for configuring generators, adjusting
+                        sound parameters and managing effects and modulators in
+                        real time.
 
                         <br><br>The project explores low-level audio
                         programming, procedural synthesis, digital signal
-                        processing and modular software architecture in C++.
+                        processing, and engine development in C++.
                     </p>
 
                     <h2>Deep Dive</h2>
-                    <p>The Procedural Audio Engine began as an exploration into
-                        low-level audio programming, with the goal of creating
-                        an engine capable of generating and playing sounds
-                        entirely through procedural synthesis.</p>
-                    <p>Rather than relying on pre-recorded audio files, the
-                        objective was to generate audio samples mathematically
-                        at runtime, giving the engine direct control over how
-                        sounds are produced, modified and played.</p>
-                    <p>The assessment challenge was to develop an engine capable
-                        of supporting 16 simultaneous sounds. This provided the
+                    <p>
+                        The project began as an exploration into low-level audio
+                        programming, aiming to create an engine that generates
+                        and plays sounds entirely through procedural
+                        synthesis. Rather than relying on pre-recorded audio
+                        files, the objective was to generate audio samples
+                        mathematically at runtime, giving the engine direct
+                        control over how sounds are produced, modified and
+                        played.
+
+                        <br><br>The challenge was to develop an engine that
+                        could support 16 simultaneous sounds. This provided the
                         foundation for exploring several areas of audio
                         programming, including waveform generation, audio
                         processing, modulation, effects and audio device
-                        management.</p>
-                    <p>The project was developed in C++ with a modular
-                        architecture, alongside an interactive interface built
-                        using Dear ImGui.</p>
+                        management.
 
+                        <br><br>The project was developed in C++ with a modular
+                        architecture, intended to be dropped into any project,
+                        alongside an interactive interface built with Dear ImGui
+                        for demo purposes.
+                    </p>
                     <div class="blog-material">
 						<span class="figure">
-							<img alt="Procedural Audio Engine app interface."
+							<img alt="Procedural audio engine app interface."
                                  src="assets/images/a2.png">
-							<span class="figure-caption"><em>Engine interface.</em></span>
+							<span class="figure-caption"><em>Engine demo interface.</em></span>
 						</span>
                     </div>
 
                     <h3>Establishing the Audio Backend</h3>
-                    <p>One of the first and most significant parts of
-                        development was establishing a working audio
-                        backend.</p>
-                    <p>I chose to work directly with the Windows Audio Session
+                    <p>
+                        One of the first and most significant parts of
+                        development was establishing a working audio backend. I
+                        chose to work directly with the Windows Audio Session
                         API (WASAPI), rather than relying on a higher-level
                         audio library. This provided greater control over audio
                         device initialisation, buffer management and playback,
-                        but introduced additional complexity.</p>
-                    <p>WASAPI required working with COM-based systems and
-                        understanding the sequence of operations needed to
+                        but introduced additional complexity.
+
+                        <br><br>WASAPI required working with COM-based systems
+                        and understanding the sequence of operations needed to
                         initialise an audio device and maintain a functioning
-                        playback pipeline.</p>
-                    <p>The backend was developed incrementally, with each stage
-                        tested independently. This included acquiring the audio
-                        device, initialising the audio client, obtaining and
-                        managing audio buffers, and implementing playback
-                        controls.</p>
-                    <p>Once established, the backend provided an abstraction
-                        that allowed the rest of the engine to interact with the
-                        audio system without needing to deal directly with the
-                        underlying Windows APIs.</p>
+                        playback pipeline. The backend was developed
+                        incrementally, starting with a rough, messy system
+                        before abstracting it to make it user-friendly.
+
+                        <br><br>This included acquiring the audio device,
+                        initialising the audio client, obtaining and managing
+                        audio buffers, and implementing playback controls.
+
+                        <br><br>Once established, the backend provided an
+                        abstraction that let the rest of the engine interact
+                        with the audio system without dealing directly with the
+                        underlying Windows APIs.
+                    </p>
+                    <div class="blog-material">
+						<span class="figure">
+							<img alt="Project class diagram."
+                                 src="assets/images/project_class_diagram.png">
+							<span class="figure-caption"><em>Project class diagram.</em></span>
+						</span>
+                        <div class="code">
+                            <div class="placeCodeblock"
+                                 data-path="assets/files/scripts/Audio Backend"></div>
+                        </div>
+                    </div>
+
+                    <h3>Building the Procedural Sound System</h3>
+                    <p>
+                        With the audio backend established, the next step was to
+                        generate sound mathematically. The engine was designed
+                        around waveform generators that calculate individual
+                        audio samples using mathematical functions. Each
+                        generator produces a particular waveform, which can then
+                        be processed and passed into the audio output pipeline.
+
+                        <br><br>The initial implementation focused on
+                        fundamental waveforms, including sine and sawtooth
+                        waves. As development progressed, the generator system
+                        was expanded to include square waves and white noise.
+                        Each generator operates independently, allowing the
+                        engine to switch between waveform types without
+                        fundamentally changing how it manages sound.
+
+                        <br><br>This approach also made the system easier to
+                        extend, as additional generators could be introduced
+                        without requiring significant changes to the overall
+                        architecture.
+                    </p>
+                    <div class="blog-material">
+                        <div class="code">
+                            <div class="placeCodeblock"
+                                 data-path="assets/files/scripts/Generator Base Class"></div>
+                        </div>
+                        <div class="code">
+                            <div class="placeCodeblock"
+                                 data-path="assets/files/scripts/Square Generator"></div>
+                        </div>
+                    </div>
+
+                    <h3>Introducing the Sound Class</h3>
+                    <p>
+                        As the synthesis system evolved, it needed a central
+                        component to manage individual sounds. The Sound class
+                        became the foundation of the engine's architecture,
+                        bringing together waveform generation, playback state,
+                        sound parameters, and effects processing.
+
+                        <br><br>Each Sound object represents an independent
+                        audio source, maintaining its own configuration and
+                        processing state. This allows multiple sounds to operate
+                        simultaneously without interfering with one another's
+                        individual parameters.
+
+                        <br><br>The class was designed to support dynamic
+                        generator switching, configurable sound properties and a
+                        chainable effects system.
+
+                        <br><br>One key consideration was balancing flexibility
+                        and clarity. As functionality was added, the Sound class
+                        needed to support more complex behaviour without making
+                        the overall system hard to manage.
+                    </p>
+                    <div class="blog-material">
+                        <div class="code">
+                            <div class="placeCodeblock"
+                                 data-path="assets/files/scripts/Sound Class"></div>
+                        </div>
+                        <div class="code">
+                            <div class="placeCodeblock"
+                                 data-path="assets/files/scripts/Sound Generation Example"></div>
+                        </div>
+                    </div>
+
+                    <h3>Developing the Modulation System</h3>
+                    <p>
+                        One of the more challenging features to implement was
+                        the modulation system. Introducing it required a partial
+                        redesign of the existing Sound class and how sound
+                        parameters were managed.
+
+                        <br><br>Initially, parameters such as frequency and
+                        amplitude were not structured to support continuous
+                        modification during playback. This became a limitation
+                        when implementing modulators, as their values needed to
+                        influence sound generation dynamically rather than
+                        simply modifying a fixed parameter.
+
+                        <br><br>To address this, I introduced a modulation
+                        preprocessing stage into the audio pipeline. This
+                        allowed modulators to modify sound parameters on a
+                        per-sample basis before the waveform was generated.
+
+                        <br><br>The system supports modulation of several
+                        properties, including frequency, pitch and amplitude.
+                        This provides greater control over how a sound evolves,
+                        allowing more expressive behaviour than static parameter
+                        adjustments. The biggest challenge was restructuring the
+                        existing architecture to support this behaviour without
+                        compromising the Sound class's modularity.
+
+                        <br><br>Ultimately, this significantly expanded the
+                        engine's capabilities and laid the foundation for
+                        introducing more advanced audio effects to the pipeline.
+                    </p>
+
                 </div>
                 <div id="content">
                     <button class="dialog-open"><img alt="Project Cover"

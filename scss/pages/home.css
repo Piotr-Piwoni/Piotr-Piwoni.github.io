@@ -269,6 +269,7 @@ footer {
 }
 .project-card h3 {
   margin: 0.5rem 0.2rem 0.2rem;
+  text-align: center;
 }
 .project-card .project-card-short {
   line-height: 1.3rem;

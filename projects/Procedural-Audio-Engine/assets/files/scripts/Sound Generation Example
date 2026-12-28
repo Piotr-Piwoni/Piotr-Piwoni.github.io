@@ -1,0 +1,22 @@
+﻿// Generate noise.
+for (uint32_t frame = 0; frame < framesToWrite; frame++)
+{
+	float mixedSample = 0.f;
+	for (auto& sound : m_Sounds)
+		mixedSample += sound.Generate();
+	mixedSample *= m_MasterVolume;
+
+	// Write to all channels.
+	const uint32_t baseIndex = frame * m_Channels;
+	for (uint32_t channel = 0; channel < m_Channels;
+			channel++)
+		buffer.Data[baseIndex + channel] = mixedSample;
+}
+
+
+
+
+
+
+
+

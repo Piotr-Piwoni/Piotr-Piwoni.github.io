@@ -1,5 +1,5 @@
 ﻿{
-  "name": "Procedural Audio Engine",
+  "name": "Musical Trunk - Procedural Audio Engine",
   "short": "A C++ procedural audio engine featuring real-time waveform synthesis, modulation, audio effects and a custom WASAPI backend.",
   "tags": [
     "Solo",
@@ -27,7 +27,7 @@
     "images/a3.png"
   ],
   "downloadFiles": [
-    "files/Procedural_Audio_Engine.zip"
+    "files/Musical_Trunk.zip"
   ],
   "page": "index.html"
 }
